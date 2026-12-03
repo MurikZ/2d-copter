@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="edc0e892-aa41-428c-922d-307c26798750" name="Changes" comment="рп" />
+    <list default="true" id="edc0e892-aa41-428c-922d-307c26798750" name="Changes" comment="диаграммы">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exp1_baseline.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/exp1_baseline.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exp2_freq.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/exp2_freq.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exp3_delay.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/exp3_delay.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exp4_failop.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/exp4_failop.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exp_perception.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/exp_perception.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lab1_v11.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/lab1_v11.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/quad2d.xml" beforeDir="false" afterPath="$PROJECT_DIR$/assets/quad2d.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -38,6 +47,13 @@
     "settings.editor.selected.configurable": "configurable.group.language"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\murat\PycharmProjects\2d-copter\results" />
+      <recent name="C:\Users\murat\PycharmProjects\2d-copter\assets" />
+      <recent name="C:\Users\murat\PycharmProjects\2d-copter\src" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -70,11 +86,20 @@
       <option name="project" value="LOCAL" />
       <updated>1796288637109</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="диаграммы">
+      <option name="closed" value="true" />
+      <created>1796289105436</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796289105436</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="рп" />
-    <option name="LAST_COMMIT_MESSAGE" value="рп" />
+    <MESSAGE value="диаграммы" />
+    <option name="LAST_COMMIT_MESSAGE" value="диаграммы" />
   </component>
 </project>

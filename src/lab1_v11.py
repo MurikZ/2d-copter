@@ -6,12 +6,24 @@
 Слои: Perception -> Planning -> Control + физический дедлайн + Fail-Operational.
 """
 
+import os
 import mujoco
 import numpy as np
 import matplotlib.pyplot as plt
 from collections import deque
 
 
+# ---------- Пути проекта ----------
+# Скрипт лежит в src/, поэтому корень — на уровень выше
+BASE_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS_DIR = os.path.join(BASE_DIR, "assets")
+RESULTS_DIR= os.path.join(BASE_DIR, "results")
+os.makedirs(RESULTS_DIR, exist_ok=True)
+
+XML_PATH   = os.path.join(ASSETS_DIR, "quad2d.xml")
+
+
+# ---------- Константы ----------
 MASS, G   = 1.1, 9.81
 FALL_Z    = 0.05
 FALL_TH   = np.deg2rad(60.0)
@@ -20,10 +32,8 @@ TAU_MAX   = 5.0
 THETA_MAX = 0.45
 
 # 1. Модель
-
-model = mujoco.MjModel.from_xml_path("quad2d.xml")
+model = mujoco.MjModel.from_xml_path(XML_PATH)
 data  = mujoco.MjData(model)
-
 print(f"MuJoCo {mujoco.__version__}, timestep = {model.opt.timestep:.4f} с "
       f"({1/model.opt.timestep:.0f} Гц), nq={model.nq}, nu={model.nu}")
 
@@ -208,7 +218,7 @@ def exp1_baseline():
     ax[1].plot(t_log, np.rad2deg(th_log), "g")
     ax[1].set_xlabel("t, с"); ax[1].set_ylabel("θ, °")
     ax[1].set_title("Тангаж без контроллера"); ax[1].grid(True)
-    plt.tight_layout(); plt.savefig("exp1_baseline.png", dpi=120); plt.show()
+    plt.tight_layout(); plt.savefig("../results/exp1_baseline.png", dpi=120); plt.show()
 
 
 # Perception-график
@@ -250,7 +260,7 @@ def exp_perception():
     plt.xlabel("t, с"); plt.ylabel("z, м")
     plt.title("Perception: истина vs шум vs задержка (управляемый полёт)")
     plt.grid(True); plt.legend()
-    plt.tight_layout(); plt.savefig("exp_perception.png", dpi=120); plt.show()
+    plt.tight_layout(); plt.savefig("../results/exp_perception.png", dpi=120); plt.show()
 
 
 # ЭКСПЕРИМЕНТ 2: частота -> устойчивость (вариант 11: + достижение waypoints)
@@ -277,7 +287,7 @@ def exp2_frequency():
     ax[0].set_title("Высота по частотам"); ax[0].grid(True); ax[0].legend(ncol=2)
     ax[1].set_xlabel("t, с"); ax[1].set_ylabel("ошибка до waypoint, м")
     ax[1].set_title("Ошибка траектории по частотам"); ax[1].grid(True); ax[1].legend(ncol=2)
-    plt.tight_layout(); plt.savefig("exp2_freq.png", dpi=120); plt.show()
+    plt.tight_layout(); plt.savefig("../results/exp2_freq.png", dpi=120); plt.show()
 
     crit = next((f for f, _, ok, _ in rows if not ok), None)
     print(f"  Критическая частота (первое падение): {crit} Гц")
@@ -306,7 +316,7 @@ def exp3_delay():
     plt.xlabel("t, с"); plt.ylabel("z, м")
     plt.title("Эксперимент 3: высота при разных задержках (500 Гц)")
     plt.grid(True); plt.legend(ncol=2)
-    plt.tight_layout(); plt.savefig("exp3_delay.png", dpi=120); plt.show()
+    plt.tight_layout(); plt.savefig("../results/exp3_delay.png", dpi=120); plt.show()
 
     crit = next((d for d, _, ok, _ in rows if not ok), None)
     print(f"  Критическая задержка (первое падение): {crit} мс")
@@ -330,7 +340,7 @@ def exp4_fail_operational():
     plt.xlabel("t, с"); plt.ylabel("z, м")
     plt.title("Эксперимент 4: Fail-Operational при σ=0.15")
     plt.grid(True); plt.legend()
-    plt.tight_layout(); plt.savefig("exp4_failop.png", dpi=120); plt.show()
+    plt.tight_layout(); plt.savefig("../results/exp4_failop.png", dpi=120); plt.show()
 
     return (r0["t_fail"], r0["fell"]), (r1["t_fail"], r1["fell"])
 
